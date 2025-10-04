@@ -13,7 +13,7 @@ const MeteorLogo = (props: React.SVGProps<SVGSVGElement>) => (
 );
 
 
-export function Header() {
+export function Header({ onOpenDashboard }: { onOpenDashboard?: () => void }) {
   return (
     <header className="fixed top-0 left-0 right-0 z-50 flex items-center h-16 px-4 md:px-6 bg-transparent">
       <div className="flex items-center gap-3">
@@ -21,6 +21,14 @@ export function Header() {
         <h1 className="text-base font-bold text-white/40 tracking-wider">
           EYES ON METEORS
         </h1>
+      </div>
+      <div className="ml-auto">
+        <button
+          onClick={onOpenDashboard}
+          className="px-3 py-1.5 text-xs font-medium rounded-md bg-white/10 text-white/80 hover:bg-white/20 border border-white/10"
+        >
+          Open Dashboard
+        </button>
       </div>
     </header>
   );
