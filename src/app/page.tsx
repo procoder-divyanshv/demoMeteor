@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 import { SolarSystem } from '@/components/solar-system';
 import { Header } from '@/components/header';
 import {
@@ -10,8 +11,11 @@ import {
 import { InfoPanel } from '@/components/info-panel';
 import { LandingPage } from '@/components/landing-page';
 import { AnimatePresence, motion } from 'framer-motion';
+import { Button } from '@/components/ui/button';
+import { Target } from 'lucide-react';
 
 export default function Home() {
+  const router = useRouter();
   const [selectedObjectId, setSelectedObjectId] = useState<string | null>(null);
   const [hoveredObjectId, setHoveredObjectId] = useState<string | null>(null);
   const [showLanding, setShowLanding] = useState(true);
@@ -51,6 +55,19 @@ export default function Home() {
       >
         <div className="absolute top-0 left-0 w-full h-full z-30 pointer-events-none">
           <Header />
+          
+          {/* Meteor Madness Button */}
+          <div className="absolute top-24 right-4 pointer-events-auto">
+            <Button
+              size="lg"
+              onClick={() => router.push('/meteor-madness')}
+              className="bg-red-600 hover:bg-red-700 text-white shadow-lg"
+            >
+              <Target className="h-5 w-5 mr-2" />
+              Meteor Madness Dashboard
+            </Button>
+          </div>
+          
           <AnimatePresence>
             {selectedObjectId && selectedObjectData && (
               <motion.div
